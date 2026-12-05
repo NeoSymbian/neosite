@@ -38,12 +38,12 @@
   <main>
     <p class="eyebrow">Real frames · neoui snapshot tests</p>
     <h1>What the phone shows</h1>
-    <p class="intro" style="margin-bottom:12px">Every screen here is a real frame from neoui, the Rust UI. The snapshot tests render it with the same software renderer that runs on the Pixel, at the phone's 1080 × 2160. The names, events and networks in them are demo data.</p>
-    <p class="src">Source: <a href="https://github.com/NeoSymbian/neoui/tree/main/snapshots">NeoSymbian/neoui · snapshots/</a></p>
+    <p class="intro" style="margin-bottom:12px">Every screen here is a real frame from neoui, the Rust UI, and its apps. Their snapshot tests render them with the same software renderer that runs on the Pixel, at the phone's 1080 × 2160. The names, events and networks in them are demo data.</p>
+    <p class="src">Sources, each repo's <code>snapshots/</code>: <a href="https://github.com/NeoSymbian/neoui/tree/main/snapshots">neoui</a> · <a href="https://github.com/NeoSymbian/phone/tree/main/snapshots">phone</a> · <a href="https://github.com/NeoSymbian/datetime/tree/main/snapshots">datetime</a> · <a href="https://github.com/NeoSymbian/files/tree/main/snapshots">files</a> · <a href="https://github.com/NeoSymbian/browser/tree/main/snapshots">browser</a></p>
 
     <section class="group" aria-labelledby="g-home">
       <h2 id="g-home">Home and the shell</h2>
-      <p>The home screen with its clock and widgets, the quick settings shade, and the app switcher.</p>
+      <p>The home screen with its clock and widgets, the quick settings shade, the app switcher and the Clock.</p>
       <div class="gallery">
         <figure><div class="phone"><img src="/img/screens/home.png" alt="Home screen: large clock, today's events, favourite contacts, music widget and a dock" loading="lazy"></div><figcaption><b>Home</b><span>Clock, Today, contacts, music</span></figcaption></figure>
         <figure><div class="phone"><img src="/img/screens/shade.png" alt="Pulled-down shade with quick settings" loading="lazy"></div><figcaption><b>Shade</b><span>Quick settings</span></figcaption></figure>
@@ -54,7 +54,7 @@
 
     <section class="group" aria-labelledby="g-phone">
       <h2 id="g-phone">Calls and people</h2>
-      <p>Calls have two-way audio on the phone, and SMS go both ways. Phone, Contacts and Messages are one app, NEOPHONE: these frames are its own snapshots (the app area, without the status bar).</p>
+      <p>Calls have two-way audio on the phone, and SMS go both ways. Phone, Contacts and Messages are three apps that open each other; these frames are their own snapshots (the app area, without the status bar).</p>
       <div class="gallery">
         <figure><div class="phone"><img src="/img/screens/phone-call.png" alt="Active call with its timer, Mute, Keypad, Speaker, Hold and End" loading="lazy"></div><figcaption><b>Call</b><span>Mute, Keypad, Speaker, Hold</span></figcaption></figure>
         <figure><div class="phone"><img src="/img/screens/phone-log.png" alt="Recent calls with filter chips" loading="lazy"></div><figcaption><b>Recents</b><span>Call log, filters</span></figcaption></figure>
@@ -65,11 +65,13 @@
 
     <section class="group" aria-labelledby="g-set">
       <h2 id="g-set">Settings, Wi-Fi and tools</h2>
-      <p>Wi-Fi joins WPA2 networks on 2.4 and 5 GHz. The Terminal runs the 2010 text programs through a console server written in Rust.</p>
+      <p>Wi-Fi joins WPA2 networks on 2.4 and 5 GHz. Files browses the phone's drives and opens documents, images, music and PDFs. The browser is Servo, running as a native app. The Terminal runs the 2010 text programs through a console server written in Rust.</p>
       <div class="gallery">
         <figure><div class="phone"><img src="/img/screens/settings.png" alt="Settings main list" loading="lazy"></div><figcaption><b>Settings</b><span>All sections</span></figcaption></figure>
         <figure><div class="phone"><img src="/img/screens/settings-wifi-connected.png" alt="Wi-Fi settings, connected to a 5 GHz network" loading="lazy"></div><figcaption><b>Wi-Fi</b><span>Connected, 5 GHz</span></figcaption></figure>
         <figure><div class="phone"><img src="/img/screens/browser-page.png" alt="Browser showing a page" loading="lazy"></div><figcaption><b>Browser</b><span>A page</span></figcaption></figure>
+        <figure><div class="phone"><img src="/img/screens/files.png" alt="Files: the phone's drives with their space used" loading="lazy"></div><figcaption><b>Files</b><span>Drives, folders, viewers</span></figcaption></figure>
+        <figure><div class="phone"><img src="/img/screens/calendar.png" alt="Calendar month view with the day's agenda" loading="lazy"></div><figcaption><b>Calendar</b><span>Month, agenda, birthdays</span></figcaption></figure>
         <figure><div class="phone"><img src="/img/screens/terminal.png" alt="Terminal with a demo shell session" loading="lazy"></div><figcaption><b>Terminal</b><span>Esc, Tab, Ctrl, arrows</span><span class="flag">demo text, not a real session</span></figcaption></figure>
       </div>
     </section>

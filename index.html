@@ -5,13 +5,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NeoSymbian · Open-source Symbian on modern phones</title>
-<meta name="description" content="Open-source Symbian for modern hardware: the 2010 EKA2 kernel on 64-bit ARM, the original user side, and a new touch UI in Rust, on the Google Pixel 3a XL.">
+<meta name="description" content="Open-source Symbian for modern hardware: the 2010 EKA2 kernel on 64-bit ARM, the original user side, and a new touch UI in Rust, on the Google Pixel 3a XL and the OnePlus 6T.">
 <link rel="canonical" href="https://neosymbian.org/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NeoSymbian">
 <meta property="og:url" content="https://neosymbian.org/">
 <meta property="og:title" content="NeoSymbian · Open-source Symbian on modern phones">
-<meta property="og:description" content="Open-source Symbian for modern hardware: the 2010 EKA2 kernel on 64-bit ARM, the original user side, and a new touch UI in Rust, on the Google Pixel 3a XL.">
+<meta property="og:description" content="Open-source Symbian for modern hardware: the 2010 EKA2 kernel on 64-bit ARM, the original user side, and a new touch UI in Rust, on the Google Pixel 3a XL and the OnePlus 6T.">
 <meta property="og:image" content="https://neosymbian.org/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -22,7 +22,7 @@
  {"@type":"Organization","@id":"https://neosymbian.org/#org","name":"NeoSymbian","url":"https://neosymbian.org/",
   "logo":"https://neosymbian.org/img/og.png","sameAs":["https://github.com/NeoSymbian"]},
  {"@type":"WebSite","@id":"https://neosymbian.org/#site","name":"NeoSymbian","url":"https://neosymbian.org/","publisher":{"@id":"https://neosymbian.org/#org"}},
- {"@type":"SoftwareSourceCode","name":"NeoSymbian","description":"Open-source Symbian (EKA2, Symbian^3) ported to 64-bit ARM, with a Rust touch UI, running on the Google Pixel 3a XL.",
+ {"@type":"SoftwareSourceCode","name":"NeoSymbian","description":"Open-source Symbian (EKA2, Symbian^3) ported to 64-bit ARM, with a Rust touch UI, running on the Google Pixel 3a XL and the OnePlus 6T.",
   "codeRepository":"https://github.com/NeoSymbian","license":"https://www.apache.org/licenses/LICENSE-2.0","author":{"@id":"https://neosymbian.org/#org"}}
 ]}
 </script>
@@ -49,7 +49,7 @@
       <div>
         <p class="eyebrow">Open-source Symbian for modern hardware</p>
         <h1>The 2010 Symbian, <em>running on a 2018 phone.</em></h1>
-        <p class="lede">NeoSymbian ports the EKA2 kernel to 64-bit ARM and keeps the original Symbian^3 user side running unchanged. The first target is the Google Pixel 3a XL. The new touch UI is written in Rust.</p>
+        <p class="lede">NeoSymbian ports the EKA2 kernel to 64-bit ARM and keeps the original Symbian^3 user side running unchanged. It runs on the Google Pixel 3a XL and the OnePlus 6T. The new touch UI is written in Rust.</p>
         <div class="actions">
           <a class="btn primary" href="/roadmap">See what works</a>
           <a class="btn" href="/devices#contribute">Help build it</a>
@@ -63,9 +63,9 @@
     </section>
 
     <section class="facts" aria-label="What works today">
-      <div class="fact"><b>8 / 8</b><span>cores booted, GICv3 and PSCI</span></div>
+      <div class="fact"><b>2 phones</b><span>Pixel 3a XL and OnePlus 6T, both installed</span></div>
       <div class="fact"><b>Real 2010</b><span>Symbian user side runs unmodified on the phone</span></div>
-      <div class="fact"><b>LTE</b><span>registers, places and takes calls with two-way audio</span></div>
+      <div class="fact"><b>LTE</b><span>calls with two-way audio, and text messages</span></div>
       <div class="fact"><b>Wi-Fi</b><span>joins WPA2, gets an IP address, reaches the internet</span></div>
     </section>
 
@@ -80,9 +80,13 @@
           <span class="pill done">Kernel on the phone</span>
           <span class="pill done">Storage, touch and screen</span>
           <span class="pill done">Calls and Wi-Fi</span>
-          <span class="pill progress">Complete calls (C7)</span>
+          <span class="pill done">Complete calls (C7)</span>
           <span class="pill done">Call log and contacts (C8)</span>
           <span class="pill done">Text messages (C9)</span>
+          <span class="pill done">Files, Clock and Calendar</span>
+          <span class="pill progress">Web browser (Servo)</span>
+          <span class="pill done">OnePlus 6T installed</span>
+          <span class="pill">Mobile data (C10)</span>
         </div>
         <p class="small" style="margin-top:14px"><a href="/roadmap">See every phase and stage</a></p>
       </div>
