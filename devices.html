@@ -38,18 +38,19 @@
   <main>
     <p class="eyebrow">Devices and contribute</p>
     <h1>Which phones run it, and how to help</h1>
-    <p class="intro">Only the Pixel 3a XL is ported. Other phones are a shortlist, chosen by SoC family and bootloader. Reports from people who test other phones go into the same matrix.</p>
+    <p class="intro">Two phones are ported: the Pixel 3a XL and the OnePlus 6T. Other phones are a shortlist, chosen by SoC family and bootloader. Reports from people who test other phones go into the same matrix.</p>
 
     <section aria-labelledby="dev-h">
       <h2 id="dev-h">Device matrix</h2>
-      <p class="muted">The Pixel 3a XL status comes from the roadmap. The Pixel 3a is a community port; the other rows are candidates, not ports.</p>
+      <p class="muted">The Pixel 3a XL and OnePlus 6T rows come from the roadmap. The Pixel 3a is a community port; the other rows are candidates, not ports.</p>
       <div class="table-wrap">
         <table>
           <thead><tr><th>Phone (codename)</th><th>SoC</th><th>Status</th><th>New work</th></tr></thead>
           <tbody>
-            <tr><td><b>Google Pixel 3a XL (bonito)</b></td><td>SDM670</td><td><span class="pill done">kernel, storage, Wi-Fi, calls, SMS</span></td><td>Emergency calls, mobile data, power</td></tr>
+            <tr><td><b>Google Pixel 3a XL (bonito)</b></td><td>SDM670</td><td><span class="pill done">installed: calls, SMS, Wi-Fi, apps</span></td><td>Mobile data, a day on battery, Bluetooth</td></tr>
+            <tr><td><b>OnePlus 6T (fajita)</b></td><td>SDM845</td><td><span class="pill done">installed: calls, SMS, Wi-Fi, audio</span></td><td>Since 2026-11-26: its own UFS driver, panel, battery and charging, LTE, Wi-Fi, call audio, loudspeaker, vibration; installed in one A/B slot (2026-12-05). Next: USB-C headphones (<a href="https://github.com/NeoSymbian/docs/blob/main/hardware/devices/fajita.md">fajita</a>)</td></tr>
             <tr><td><b>Google Pixel 3a (sargo)</b></td><td>SDM670</td><td><span class="pill progress">community port</span></td><td>Builds since 2026-11-16 (its board file and OLED panel, bonito's drivers); what works on it is unconfirmed: reports welcome</td></tr>
-            <tr><td>OnePlus 6 (enchilada)</td><td>SDM845</td><td><span class="pill">candidate</span></td><td>A UFS storage driver, the main cost of the family</td></tr>
+            <tr><td>OnePlus 6 (enchilada)</td><td>SDM845</td><td><span class="pill">candidate</span></td><td>Little: the 6T's SDM845 drivers, UFS included, already exist</td></tr>
             <tr><td>Google Pixel 3 (blueline)</td><td>SDM845</td><td><span class="pill">candidate</span></td><td>As OnePlus 6</td></tr>
             <tr><td>Fairphone 4 (fp4)</td><td>SM7225</td><td><span class="pill">candidate</span></td><td>UFS and newer clock and power blocks</td></tr>
           </tbody>
@@ -107,18 +108,20 @@
       </ol>
 
       <div class="gates">
-        <div class="gate"><h3>e32-rs, telephony, neolink</h3><pre>cargo fmt --check
-cargo clippy -- -D warnings
+        <div class="gate"><h3>e32-rs, neohw</h3><pre>cargo fmt --check
+cargo clippy --all-targets -- -D warnings
 cargo test
 cargo arm</pre></div>
-        <div class="gate"><h3>neoui</h3><pre>cargo fmt --check
+        <div class="gate"><h3>neoui, phone, files, datetime, neoterm</h3><pre>cargo fmt --check
 cargo clippy --all-targets -- -D warnings
-cargo test</pre></div>
+cargo test
+cd symbian &amp;&amp; cargo arm --workspace</pre></div>
         <div class="gate"><h3>kernel</h3><pre>neo kernel qemu
 neo qemu &lt;secs&gt;
 then re-pin build/sources.lock</pre></div>
-        <div class="gate"><h3>docs</h3><pre>No gate. Update the roadmap and the
-org profile when a milestone lands.</pre></div>
+        <div class="gate"><h3>docs</h3><pre>python3 tools/check-links.py
+python3 tools/roadmap.py --check
+(a stage's status lives in its own doc)</pre></div>
       </div>
     </section>
 
@@ -140,7 +143,7 @@ org profile when a milestone lands.</pre></div>
 
     <section class="section" id="legal" aria-labelledby="lic-h">
       <h2 id="lic-h">Licences and legal</h2>
-      <p class="muted" style="max-width:66ch">Our code is Apache-2.0. Symbian code is EPL-1.0, and the Symbian files we change become EPL-2.0. Our Syborg board files in QEMU are MIT, inside GPL-2.0 QEMU. The UI links Slint under GPL-3.0, so ROM images with it are not published. NeoSymbian is not affiliated with Nokia, Accenture, the former Symbian Foundation, or Google.</p>
+      <p class="muted" style="max-width:66ch">Our code is Apache-2.0. Symbian code is EPL-1.0, and the Symbian files we change become EPL-2.0. Our QEMU fixes (neoqemu) are GPL-2.0, like QEMU itself. The UI links Slint under GPL-3.0, so ROM images with it are not published. NeoSymbian is not affiliated with Nokia, Accenture, the former Symbian Foundation, or Google.</p>
     </section>
   </main>
 

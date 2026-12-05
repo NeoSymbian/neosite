@@ -38,7 +38,7 @@
   <main>
     <p class="eyebrow">Roadmap</p>
     <h1>From a booting kernel to a daily phone</h1>
-    <p class="intro">NeoSymbian moves in seven phases. Each one builds on the ones before it, and work inside a phase runs in parallel parts. Every stage keeps its name from the <a href="https://github.com/NeoSymbian/docs/blob/main/roadmap.md">project docs</a>. Status as of <time id="as-of"></time>.</p>
+    <p class="intro">NeoSymbian moves in seven phases. Each one builds on the ones before it, and work inside a phase runs in parallel parts. Every stage keeps its name and its status from the <a href="https://github.com/NeoSymbian/docs/blob/main/roadmap.md">project docs</a>. Status as of <time id="as-of"></time> (docs <a id="docs-rev" href="https://github.com/NeoSymbian/docs/commits/main"></a>).</p>
 
     <noscript><p class="intro">This page needs JavaScript to draw the roadmap. The same information is in the <a href="https://github.com/NeoSymbian/docs/blob/main/roadmap.md">roadmap document</a>.</p></noscript>
 
@@ -61,6 +61,17 @@
       <div class="parts-list" id="parts"></div>
     </section>
 
+    <section class="board-section" aria-labelledby="board-h">
+      <div class="toolbar">
+        <div>
+          <h2 id="board-h" style="margin:0">Every stage in the docs</h2>
+          <p class="muted" style="margin:4px 0 0">The full board, area by area, as each stage's own document records it.</p>
+        </div>
+        <div class="filters" id="board-filters" role="group" aria-label="Show docs stages"></div>
+      </div>
+      <div class="board" id="board"></div>
+    </section>
+
     <section class="section" id="architecture" aria-labelledby="arch-h">
       <p class="eyebrow">Architecture</p>
       <h2 id="arch-h">Three ABIs, one phone</h2>
@@ -71,20 +82,20 @@
           <title id="archsvg">Layers: Rust apps and UI server on top of the Symbian user side, on top of the AArch64 kernel, on the phone hardware</title>
           <rect x="20" y="20" width="860" height="92" rx="14" fill="#111827" stroke="#6cb6ff" stroke-width="1.5"/>
           <text x="44" y="50" fill="#f4efe6" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="700">Rust apps and UI server</text>
-          <text x="44" y="78" fill="#9aa3b2" font-family="Inter, sans-serif" font-size="14">neoui · Phone · Contacts · Settings · Wi-Fi · Terminal   (armv5te-none-eabi, no_std + e32)</text>
+          <text x="44" y="78" fill="#9aa3b2" font-family="Inter, sans-serif" font-size="14">neoui · Phone · Messages · Files · Browser · Clock · Settings   (ARMv8-A AArch32, no_std + e32)</text>
 
           <rect x="20" y="132" width="860" height="92" rx="14" fill="#111827" stroke="#2c3850" stroke-width="1.5"/>
           <text x="44" y="162" fill="#f4efe6" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="700">Symbian^3 user side, unchanged</text>
-          <text x="44" y="190" fill="#9aa3b2" font-family="Inter, sans-serif" font-size="14">file server, estart, ESOCK, console · AArch32 EL0 · ARMv5TE, soft-float</text>
+          <text x="44" y="190" fill="#9aa3b2" font-family="Inter, sans-serif" font-size="14">file server, estart, ESOCK, console · AArch32 EL0 · rebuilt as ARMv8-A, soft-float; old S60 apps run as they are</text>
 
           <rect x="20" y="244" width="860" height="108" rx="14" fill="#111827" stroke="#f2b36e" stroke-width="1.5"/>
           <text x="44" y="274" fill="#f4efe6" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="700">EKA2 kernel, AArch64, ILP32</text>
           <text x="44" y="302" fill="#9aa3b2" font-family="Inter, sans-serif" font-size="14">SMP nanokernel, flexible memory model, GICv3, timers, exec calls · C++ drivers in baseport/arm64</text>
-          <text x="44" y="330" fill="#f2b36e" font-family="JetBrains Mono, monospace" font-size="13">eMMC · SPMI · Synaptics I2C · DWC3 USB · modem IPA · WCN3990 · audio DSP</text>
+          <text x="44" y="330" fill="#f2b36e" font-family="JetBrains Mono, monospace" font-size="13">eMMC · UFS · SPMI · I2C touch · DWC3 USB · modem IPA · WCN3990 · audio DSP · SLIMbus</text>
 
           <rect x="20" y="372" width="860" height="78" rx="14" fill="#0b1019" stroke="#2c3850" stroke-width="1.5"/>
-          <text x="44" y="404" fill="#f4efe6" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="700">Pixel 3a XL (SDM670)</text>
-          <text x="44" y="430" fill="#9aa3b2" font-family="Inter, sans-serif" font-size="14">8 cores · 2018 hardware · unlockable bootloader</text>
+          <text x="44" y="404" fill="#f4efe6" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="700">Pixel 3a XL (SDM670) · OnePlus 6T (SDM845)</text>
+          <text x="44" y="430" fill="#9aa3b2" font-family="Inter, sans-serif" font-size="14">8 cores each · 2018 hardware · unlockable bootloaders</text>
 
           <line x1="450" y1="112" x2="450" y2="132" stroke="#9aa3b2" stroke-width="1.5" stroke-dasharray="4 4"/>
           <line x1="450" y1="224" x2="450" y2="244" stroke="#9aa3b2" stroke-width="1.5" stroke-dasharray="4 4"/>
@@ -98,7 +109,7 @@
           <table>
             <thead><tr><th>Layer</th><th>Language</th><th>Examples</th></tr></thead>
             <tbody>
-              <tr><td>Kernel drivers</td><td>C++</td><td>eMMC, SPMI, USB, IPA, timers</td></tr>
+              <tr><td>Kernel drivers</td><td>C++</td><td>eMMC, UFS, SPMI, USB, IPA, timers</td></tr>
               <tr><td>Protocol and policy</td><td>Rust (user side)</td><td>QMI, Wi-Fi control, touch protocol, UI</td></tr>
               <tr><td>Glue to Symbian</td><td>thin C++</td><td>ETel and ESOCK plugins</td></tr>
             </tbody>
@@ -121,7 +132,9 @@
 </div>
 
 <script type="module">
-import { AS_OF, PHASES, PARTS, STAGES, STATES, STATE_LABEL, WHERE_LABEL, counts, phaseState, docUrl } from '/assets/roadmap.js';
+import { AS_OF, PHASES, PARTS, RESOLVED as STAGES, STATES, STATE_LABEL, WHERE_LABEL, DOCS_STATE_LABEL, DOCS_STATE_PILL,
+  counts, phaseState, docUrl } from '/assets/roadmap.js';
+import { BOARD, DOCS_REV } from '/assets/docs-data.js';
 
 // Small DOM helper: el('div.cls', {attr}, ...children). Text goes in as text, never as HTML.
 function el(tag, attrs = {}, ...kids) {
@@ -139,6 +152,9 @@ const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 const asOf = document.getElementById('as-of');
 asOf.dateTime = AS_OF;
 asOf.textContent = fmtDate(AS_OF);
+const rev = document.getElementById('docs-rev');
+rev.textContent = DOCS_REV;
+rev.href = 'https://github.com/NeoSymbian/docs/commit/' + DOCS_REV;
 
 // Totals
 const total = counts(STAGES);
@@ -206,6 +222,40 @@ filters.append(...['all', ...STATES].map(s => {
   return b;
 }));
 show('all');
+
+// The docs board: one collapsible area each, a table row per stage, with its own state filter
+const boardRows = [];
+document.getElementById('board').append(...BOARD.map(area => {
+  const done = area.stages.filter(s => s.state === 'done').length;
+  const body = el('tbody', {}, ...area.stages.map(s => {
+    const row = el('tr', { 'data-state': s.state },
+      el('td', {}, el('span.id', {}, s.id)),
+      el('td', {}, el('b', {}, s.what), s.next ? el('small', {}, s.next) : null),
+      el('td', {}, el('span', { class: 'pill ' + DOCS_STATE_PILL[s.state] }, DOCS_STATE_LABEL[s.state])),
+      el('td', {}, s.updated ? el('time', { datetime: s.updated }, fmtDate(s.updated)) : ''),
+      el('td', {}, el('a', { href: docUrl(s.doc), 'aria-label': `${s.id} in the docs` }, 'Doc')));
+    boardRows.push(row);
+    return row;
+  }));
+  return el('details.area', { open: '' },
+    el('summary', {}, el('h3', {}, area.title), el('span.small.muted', {}, `${done} of ${area.stages.length} done`)),
+    el('div.table-wrap', {}, el('table', {},
+      el('thead', {}, el('tr', {}, ...['Stage', 'What', 'State', 'Updated', ''].map(h => el('th', { scope: 'col' }, h)))),
+      body)));
+}));
+const boardFilters = document.getElementById('board-filters');
+const boardShow = state => {
+  for (const b of boardFilters.children) b.setAttribute('aria-pressed', String(b.dataset.state === state));
+  for (const r of boardRows) r.hidden = state !== 'all' && r.dataset.state !== state;
+};
+const boardTotal = s => boardRows.filter(r => r.dataset.state === s).length;
+boardFilters.append(...['all', ...Object.keys(DOCS_STATE_LABEL)].filter(s => s === 'all' || boardTotal(s)).map(s => {
+  const b = el('button', { type: 'button', 'data-state': s, 'aria-pressed': 'false' },
+    s === 'all' ? `All (${boardRows.length})` : `${DOCS_STATE_LABEL[s]} (${boardTotal(s)})`);
+  b.addEventListener('click', () => boardShow(s));
+  return b;
+}));
+boardShow('all');
 </script>
 </body>
 </html>

@@ -163,6 +163,16 @@ p { margin: 0 0 12px; }
 .st[hidden] { display: none; }
 .empty { color: var(--muted); font-size: 14px; padding-top: 10px; border-top: 1px dashed var(--line); }
 
+/* Roadmap: the docs board */
+.board-section { margin-top: 64px; }
+.board td time { white-space: nowrap; }
+.board { display: grid; gap: 14px; }
+.board .area summary { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; cursor: pointer; padding: 6px 2px 10px; }
+.board .area summary h3 { margin: 0; display: inline; }
+.board td small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+.board td .id { font: 500 12px var(--mono); color: var(--muted); white-space: nowrap; }
+.board tr[hidden] { display: none; }
+
 /* Roadmap: architecture */
 .arch { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px; overflow-x: auto; }
 .arch svg { width: 100%; min-width: 620px; height: auto; display: block; }
