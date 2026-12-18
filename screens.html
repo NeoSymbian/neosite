@@ -39,7 +39,7 @@
     <p class="eyebrow">Real frames · neoui snapshot tests</p>
     <h1>What the phone shows</h1>
     <p class="intro" style="margin-bottom:12px">Every screen here is a real frame from neoui, the Rust UI, and its apps. Their snapshot tests render them with the same software renderer that runs on the Pixel, at the phone's 1080 × 2160. The names, events and networks in them are demo data.</p>
-    <p class="src">Sources, each repo's <code>snapshots/</code>: <a href="https://github.com/NeoSymbian/neoui/tree/main/snapshots">neoui</a> · <a href="https://github.com/NeoSymbian/phone/tree/main/snapshots">phone</a> · <a href="https://github.com/NeoSymbian/datetime/tree/main/snapshots">datetime</a> · <a href="https://github.com/NeoSymbian/files/tree/main/snapshots">files</a> · <a href="https://github.com/NeoSymbian/browser/tree/main/snapshots">browser</a></p>
+    <p class="src">Sources, each repo's <code>snapshots/</code>: <a href="https://github.com/NeoSymbian/neoui/tree/main/snapshots">neoui</a> · <a href="https://github.com/NeoSymbian/phone/tree/main/snapshots">phone</a> · <a href="https://github.com/NeoSymbian/datetime/tree/main/snapshots">datetime</a> · <a href="https://github.com/NeoSymbian/files/tree/main/snapshots">files</a> · <a href="https://github.com/NeoSymbian/browser/tree/main/snapshots">browser</a> · <a href="https://github.com/NeoSymbian/store/tree/main/snapshots">store</a></p>
 
     <section class="group" aria-labelledby="g-home">
       <h2 id="g-home">Home and the shell</h2>
@@ -83,6 +83,16 @@
         <figure><div class="phone"><img src="/img/screens/keyboard-en.png" alt="Keyboard, English layout" loading="lazy"></div><figcaption><b>English</b></figcaption></figure>
         <figure><div class="phone"><img src="/img/screens/keyboard-hy.png" alt="Keyboard, Armenian phonetic layout" loading="lazy"></div><figcaption><b>Armenian</b><span>Phonetic</span></figcaption></figure>
         <figure><div class="phone"><img src="/img/screens/keyboard-ru.png" alt="Keyboard, Russian layout" loading="lazy"></div><figcaption><b>Russian</b></figcaption></figure>
+      </div>
+    </section>
+
+    <section class="group" aria-labelledby="g-store">
+      <h2 id="g-store">NeoStore, the app store</h2>
+      <p>NeoStore installs, rates and removes apps on the phone: new NeoSymbian apps and classic S60 <code>.sis</code> apps, which run in Classic apps. Every built-in app is also a signed store package, so it can be updated without a new system image. The apps and ratings in these frames are demo data.</p>
+      <div class="gallery">
+        <figure><div class="phone"><img src="/img/screens/store-discover.png" alt="NeoStore's Discover page: a featured banner, new NeoSymbian apps and classic S60 apps" loading="lazy"></div><figcaption><b>Discover</b><span>New and classic apps</span></figcaption></figure>
+        <figure><div class="phone"><img src="/img/screens/store-app.png" alt="An app's page with its rating, size, version, Install button, screenshots and reviews" loading="lazy"></div><figcaption><b>App page</b><span>Install, screenshots, ratings</span></figcaption></figure>
+        <figure><div class="phone"><img src="/img/screens/store-updates.png" alt="Updates page with three updates, Update all, and the installed apps" loading="lazy"></div><figcaption><b>Updates</b><span>Update all, installed apps</span></figcaption></figure>
       </div>
     </section>
   </main>

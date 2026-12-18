@@ -37,5 +37,8 @@ clock datetime/snapshots/clk2-clock.png
 calendar datetime/snapshots/cal2-b-month.png
 files files/snapshots/files2-browse.png
 browser-page browser/snapshots/br2-page.png
+store-discover store/snapshots/store-discover.png
+store-app store/snapshots/store-app.png
+store-updates store/snapshots/store-updates.png
 EOF
 echo "updated $(ls "$dst" | wc -l | tr -d ' ') screens in $dst"
